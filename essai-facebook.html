@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Essai : les annonces Facebook</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#25110d;--mut:#6d534c;--red:#cf2a1b;--line:#ecd3cb}
+@media(prefers-color-scheme:dark){:root{--bg:#1f0f0c;--ink:#fbeee9;--mut:#c9aca4;--red:#a81f13;--line:#55322a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:20px 16px}
+h1{font-size:26px;line-height:1.15;margin:0}header p{margin:6px 0 0}
+main{max-width:532px;margin:auto;padding:16px}
+article{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:22px;margin:0}article p{margin:2px 0 14px;color:var(--mut)}
+button,a.lien{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 14px;border-radius:10px;font:inherit;font-weight:700;text-align:center}
+button{border:0;background:var(--red);color:#fff;cursor:pointer}
+a.lien{margin-top:10px;border:2px solid var(--line);color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #ffc936;outline-offset:2px}
+.cadre{margin-top:14px}.cadre iframe{display:block;border:0;margin:auto;background:#fff}
+small{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>Essai : les annonces Facebook</h1><p>Page de test, pas reliée au site.</p></header>
+<main></main>
+<script>
+const T=[["El Pirata","Vaux-et-Chantegrue et alentours","https://www.facebook.com/ElPirataFoodTruck"],
+["Al'Barak à Frites","Labergement-Sainte-Marie et alentours","https://www.facebook.com/61579330163380"]];
+const main=document.querySelector('main');
+for(const [nom,ou,page] of T){
+  const a=document.createElement('article');
+  a.innerHTML=`<h2></h2><p></p><button type="button" aria-expanded="false">Voir ses dernières annonces</button><div class="cadre" hidden></div><a class="lien" target="_blank" rel="noopener">Ouvrir sa page Facebook</a><small>Facebook n'est contacté que si vous appuyez.</small>`;
+  a.querySelector('h2').textContent=nom;a.querySelector('p').textContent=ou;a.querySelector('a').href=page;
+  const b=a.querySelector('button'),c=a.querySelector('.cadre');
+  b.onclick=()=>{
+    const ouvert=c.hidden;c.hidden=!ouvert;b.setAttribute('aria-expanded',ouvert);b.textContent=ouvert?'Masquer ses annonces':'Voir ses dernières annonces';
+    if(ouvert&&!c.firstChild){
+      const l=Math.max(180,Math.min(500,Math.floor(a.clientWidth-32))),f=document.createElement('iframe');   // largeur admise par Facebook : 180 à 500
+      f.title='Annonces Facebook de '+nom;f.width=l;f.height=640;f.allow='encrypted-media; web-share';
+      f.src='https://www.facebook.com/plugins/page.php?'+new URLSearchParams({href:page,tabs:'timeline',width:l,height:640,small_header:'false',adapt_container_width:'true',hide_cover:'false',show_facepile:'false',locale:'fr_FR'});
+      c.append(f);
+    }
+  };
+  main.append(a);
+}
+</script>
+</body>
+</html>
